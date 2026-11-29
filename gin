@@ -1,0 +1,11 @@
+HTTP/1.1 400 Bad Request
+X-Powered-By: Express
+Access-Control-Allow-Origin: *
+Content-Type: application/json; charset=utf-8
+Content-Length: 58
+ETag: W/"3a-sGOijiIzsTXicl3+20DeZ4Q/C2k"
+Date: Mon, 26 Oct 2026 06:24:37 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+
+{"error":"Username, Email, and Password are all required"}
