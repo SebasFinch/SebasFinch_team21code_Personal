@@ -38,3 +38,5 @@ mongodb-data/
 
 # Local clean-source release verification (includes disposable dependencies/builds).
 /.release-check/
+node_modules/
+node_modules/
