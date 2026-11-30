@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import GameCard from "./components/GameCard";
 import MatchupPage from "./components/MatchupPage";
+import Login from "./pages/Login";
 import "./App.css";
 
 export default function App() {
@@ -28,6 +29,19 @@ export default function App() {
 
   // Store the user's favorite NFL team
   const [favoriteTeam, setFavoriteTeam] = useState("");
+
+  // Store the logged-in user
+  const [user, setUser] = useState(null);
+
+  // Store the authentication token
+  const [token, setToken] = useState(null);
+
+  // Handle successful login
+  function handleLogin(loggedInUser, authToken) {
+    setUser(loggedInUser);
+    setToken(authToken);
+    setSelectedPage("dashboard");
+  }
 
 
 
@@ -100,6 +114,10 @@ export default function App() {
       {/* Application header */}
       <header>
         <h1>🏈 Ball Knowledge Bulletin</h1>
+        
+        {user && (
+          <p>Welcome, {user.username}!</p>
+        )}
 
         <nav>
           <button onClick={() => setSelectedPage("dashboard")}>
@@ -206,12 +224,8 @@ export default function App() {
           </section>
         )}
 
-        {/* Login page placeholder */}
         {selectedPage === "login" && (
-          <section>
-            <h2>Login</h2>
-            <p>Authentication will be added here.</p>
-          </section>
+          <Login onLogin={handleLogin} />
         )}
       </main>
     </div>

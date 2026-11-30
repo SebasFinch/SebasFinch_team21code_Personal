@@ -257,3 +257,33 @@ li {
   border-radius: 8px;
   font-size: 16px;
 }
+
+/* Login page */
+.login-page {
+  max-width: 400px;
+  margin: 40px auto;
+  padding: 24px;
+}
+
+.login-page form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  text-align: left;
+}
+
+.login-page input {
+  padding: 12px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font: inherit;
+}
+
+.login-page button {
+  padding: 12px;
+  cursor: pointer;
+}
+
+.login-page [role="alert"] {
+  color: #b91c1c;
+}
