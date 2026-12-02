@@ -43,7 +43,7 @@ const messageSchema = new mongoose.Schema
 )
 
 // Order a thread's message by newest first, or by priority THEN newest
-messageSchema.index({ thread : 1, createdAt : -1})
+messageSchema.index({ thread : 1, _id : -1 })
 messageSchema.index({ thread : 1, priority : -1, createdAt : -1})
 
 export const Message = mongoose.model("Message", messageSchema)
