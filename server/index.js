@@ -1,3 +1,4 @@
+const Matchup = require('./models/Matchup');
 const express = require('express');
 const http = require('http');
 const { Server } = require('socket.io');
@@ -53,45 +54,68 @@ io.use((socket, next) => {
   }
 });
 
+// Connection via Socket.IO
 io.on('connection', (socket) => {
   console.log(`User ${socket.userId} connected via Socket.IO`);
 
-  socket.on('conversation:join', async (conversationId, callback) => {
+  // Joing Matchup Conversation
+  socket.on('matchup:join', async (matchupId, callback) => {
     try {
-      if (!mongoose.isValidObjectId(conversationId)) {
+      // Validating Matchup ID
+      if (!mongoose.isValidObjectId(matchupId)) {
         return callback?.({
-          error: 'Invalid Conversation ID'
+          error: 'Invalid Matchup ID'
         });
       }
 
-      const conversation = await Conversation.findOne({
-        _id: conversationId,
-        participants: socket.userId
-      });
+      // Find Specific Requested Matchup
+      const matchup = await Matchup.findById(matchupId);
 
-      if (!conversation) {
+      // Invalid Matchup Entered
+      if (!matchup) {
         return callback?.({
-          error: 'Conversation Not Found'
+          error: 'Matchup Not Found'
         });
       }
 
-      socket.join(`conversation:${conversationId}`);
+      // Exiting Previous Matchup Room
+      if (socket.data.activeMatchupRoom) {
+        await socket.leave(socket.data.activeMatchupRoom);
+      }
+
+      // Creating New Room for a Matchup
+      const room = `matchup:${matchup._id}`;
+
+      // Joining New Matchup Room
+      await socket.join(room);
+
+      // Saving Matchup Room Data to Socket.IO
+      socket.data.activeMatchupRoom = room;
+
+      console.log(
+        `User ${socket.userId} Joined ${room}`
+      );
 
       return callback?.({
         success: true,
-        conversationId
+        matchupId: matchup._id.toString()
       });
+
+    // Failure to Join a Matchup Room
     } catch (error) {
-      console.error('Socket Conversation Join Failed:', error.message);
+      console.error('Matchup Join Failed:', error.message);
 
       return callback?.({
-        error: 'Unable to Join Conversation'
+        error: 'Unable to Join Matchup'
       });
     }
   });
 
+  // Disconnecting a User from Socket.IO
   socket.on('disconnect', () => {
-    console.log(`User ${socket.userId} disconnected from Socket.IO`);
+    console.log(
+      `User ${socket.userId} Disconnected from Socket.IO`
+    );
   });
 });
 

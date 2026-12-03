@@ -2,9 +2,9 @@ const mongoose = require('mongoose');
 
 const messageSchema = new mongoose.Schema(
   {
-    conversation: {
+    matchup: {
       type: mongoose.Schema.Types.ObjectId,
-      ref: 'Conversation',
+      ref: 'Matchup',
       required: true,
       index: true
     },
@@ -23,12 +23,14 @@ const messageSchema = new mongoose.Schema(
       maxlength: 2000
     }
   },
-
   {
     timestamps: true
   }
 );
 
-messageSchema.index({ conversation: 1, createdAt: 1 });
+messageSchema.index({
+  matchup: 1,
+  createdAt: 1
+});
 
 module.exports = mongoose.model('Message', messageSchema);
