@@ -3,6 +3,8 @@ import GameCard from "./components/GameCard";
 import MatchupPage from "./components/MatchupPage";
 import Login from "./pages/Login";
 import Register from "./pages/Register";
+import football0001 from "./assets/football0001.png";
+import footballGif from "./assets/football.gif"
 import "./App.css";
 
 export default function App() {
@@ -34,12 +36,22 @@ export default function App() {
   // Store which NFL week the user wants to view
   const [selectedWeek, setSelectedWeek] = useState(12);
 
+  // Determine the current NFL season
+  const now = new Date();
+  const season =
+    now.getMonth() < 2
+      ? now.getFullYear() - 1
+      : now.getFullYear();
+
 
   // Store the logged-in user
   const [user, setUser] = useState(null);
 
   // Store the authentication token
   const [token, setToken] = useState(null);
+
+  //Control whether the football is animated
+  const [isLogoAnimated, setIsLogoAnimated] = useState(false);
 
   // Handle successful login
   function handleLogin(loggedInUser, authToken) {
@@ -96,7 +108,7 @@ export default function App() {
 
       try {
         const response = await fetch(
-          `/api/matchups?season=2026&week=${selectedWeek}`
+          `/api/matchups?season=${season}&week=${selectedWeek}`
         );
 
         if (!response.ok) {
@@ -130,7 +142,7 @@ export default function App() {
     return () => {
       cancelled = true;
     };
-  }, [selectedWeek]);
+  }, [season, selectedWeek]);
   // Put games involving the favorite team first
   const sortedGames = [...games].sort((a, b) => {
     const aFavorite =
@@ -148,9 +160,17 @@ export default function App() {
     <div className="app">
       {/* Application header */}
       <header>
-        <h1>🏈 Ball Knowledge Bulletin</h1>
+        <h1 className="site-title">
 
-        {user && (
+          <span>Ball Knowledge Bulletin</span>
+        </h1>
+        <img
+          src={isLogoAnimated ? footballGif : football0001}
+          alt="Football logo"
+          className="football-logo"
+          onMouseEnter={() => setIsLogoAnimated(true)}
+          onMouseLeave={() => setIsLogoAnimated(false)}
+        />        {user && (
           <p>Welcome, {user.username}!</p>
         )}
 
@@ -186,7 +206,7 @@ export default function App() {
               </button>
             </>
           )}
-          
+
         </nav>
       </header>
 
@@ -241,7 +261,7 @@ export default function App() {
                 ))}
               </select>
 
-              <p>2026 NFL Season</p>
+              <p>{season} NFL Season</p>
             </div>
 
             {/* Loading state */}

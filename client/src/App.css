@@ -302,3 +302,41 @@ li {
   font: inherit;
   cursor: pointer;
 }
+
+.football-logo {
+  width: 100px;
+  height: 100px;
+  object-fit: contain;
+  cursor: pointer;
+}
+
+.site-title {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .football-logo {
+    animation: none;
+  }
+}
+
+.game-card {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.game-card-watermark {
+  position:absolute;
+  width: 50px;
+  height: 50px;
+  right: 12px;
+  bottom: 0.1px;
+  object-fit: contain;
+  opacity: 0.50;
+  pointer-events: none;
+  z-index: 0;
+}

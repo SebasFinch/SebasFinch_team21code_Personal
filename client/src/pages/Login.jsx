@@ -43,14 +43,9 @@ export default function Login({ onLogin }) {
                 );
             }
 
-            // Check whether the backend accepted the request
-            if (!response.ok) {
-                throw new Error(data.message || "Login failed");
-            }
-
             // Check whether login succeeded
             if (!response.ok) {
-                throw new Error(data.message || "Login failed");
+                throw new Error(data.error || "Login failed");
             }
 
             // Notify App.jsx about the successful login

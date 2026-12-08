@@ -1,3 +1,4 @@
+import footballCartoon from "../assets/footballcartoon.png";
 
 export default function GameCard({ game, onSelect }) {
   return (
@@ -12,7 +13,9 @@ export default function GameCard({ game, onSelect }) {
           onSelect(game);
         }
       }}
+
     >
+
       {/* Display the participating teams */}
       <h3>
         {game.awayTeam?.name ?? "Unknown Team"}
@@ -32,6 +35,13 @@ export default function GameCard({ game, onSelect }) {
       <p>
         Date: {new Date(game.startTime).toLocaleString()}
       </p>
+       {/* Transparent football background */}
+      <img
+        src={footballCartoon}
+        alt=""
+        aria-hidden="true"
+        className="game-card-watermark"
+      />
     </article>
   );
 }
