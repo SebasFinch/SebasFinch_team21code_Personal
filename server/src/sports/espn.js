@@ -25,7 +25,7 @@ function toTeam(teamFromEspn)
     }
 }
 
-function toMatchup(event)
+export function toMatchup(event)
 {
     const competitors = event.competitions[COMPETITION_INDEX].competitors
     const home = competitors.find(competitor => competitor.homeAway === TeamAt.HOME)
@@ -46,7 +46,7 @@ function toMatchup(event)
     }
 }
 
-function toScore(score, status){
+export function toScore(score, status){
     return status === MatchupStatus.SCHEDULED ? null : Number(score)
 }
 

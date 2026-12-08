@@ -2,6 +2,7 @@ import { Team } from "../models/Team.js"
 import { Matchup } from "../models/Matchup.js"
 import { fetchMatchups } from "../sports/espn.js"
 import { League } from "../domain/League.js"
+import { ensureThreads } from "./threads.js"
 
 const FIRST_WEEK = 1
 const REGULAR_SEASON_WEEKS = 18
@@ -42,6 +43,15 @@ export async function syncMatchups(season, week)
             }
         ))
     await Matchup.bulkWrite(operations)
+    const externalIds = operations.map(operation => operation.updateOne.filter.externalId)
+    const saved = await Matchup.find(
+        { 
+            league : League.NFL, 
+            externalId : { $in : externalIds} 
+        }, 
+        { _id : 1}
+    )
+    await ensureThreads(saved.map(matchup => matchup._id))
     return operations.length
 }
 
