@@ -22,6 +22,13 @@ const userSchema = new mongoose.Schema
             type : String,
             required : true,
             select : false
+        },
+        // Store the user's favorite team, if one has been selected
+        favoriteTeam:
+        {
+            type : mongoose.Schema.Types.ObjectId,
+            ref : "Team",
+            default : null
         }
     },
     { timestamps : true }

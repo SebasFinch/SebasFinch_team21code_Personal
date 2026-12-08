@@ -6,6 +6,7 @@ import { MatchupStatus } from "../domain/MatchupStatus.js"
 import { LiveWindow } from "../domain/LiveWindow.js"
 import { mostRecentRollover } from "../domain/WeekRollover.js"
 import { currentSeason } from "../domain/Season.js"
+import { ensureThreads } from "./threads.js"
 
 const FIRST_WEEK = 1
 const REGULAR_SEASON_WEEKS = 18
@@ -45,7 +46,23 @@ export async function syncMatchups(season, week)
                 }
             }
         ))
+
+    // Nothing to save, e.g. a week ESPN has no games for yet
+    if(operations.length === 0) return { count : 0, changed : 0 }
+
     const result = await Matchup.bulkWrite(operations)
+
+    // Make sure every saved matchup has its thread
+    const externalIds = operations.map(operation => operation.updateOne.filter.externalId)
+    const saved = await Matchup.find(
+        { 
+            league : League.NFL, 
+            externalId : { $in : externalIds } 
+        }, 
+        { _id : 1 }
+    )
+    await ensureThreads(saved.map(matchup => matchup._id))
+
     return{
         count : operations.length,
         changed : result.modifiedCount + result.upsertedCount
