@@ -56,7 +56,7 @@ export default function Register({ onRegister }) {
       }
 
       if (!response.ok) {
-        throw new Error(data.message || "Registration failed.");
+        throw new Error(data.error || "Registration failed.");
       }
 
       // Notify App.jsx about successful registration
